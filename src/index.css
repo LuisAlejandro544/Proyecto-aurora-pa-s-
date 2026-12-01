@@ -1,0 +1,137 @@
+/*
+ * Estilos globales de Soberanía Latam.
+ * Define la paleta inspirada en interfaces de motor tipo Godot (paneles StyleBoxFlat,
+ * bordes biselados sutiles, tipografía tabular y barras de desplazamiento técnicas).
+ */
+@import "tailwindcss";
+
+:root {
+  --gd-bg-deep: #13171e;
+  --gd-bg-base: #1b2029;
+  --gd-panel: #232934;
+  --gd-panel-raised: #2b3341;
+  --gd-panel-inset: #171b23;
+  --gd-border-dark: #101319;
+  --gd-border-subtle: #353f50;
+  --gd-border-focus: #5ca4df;
+  --gd-accent: #478cbf;
+  --gd-accent-hover: #5aa1d6;
+  --gd-amber: #e0a43b;
+  --gd-emerald: #45b87a;
+  --gd-crimson: #d9534f;
+  --gd-text-primary: #e6edf5;
+  --gd-text-muted: #9aa7b8;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background-color: var(--gd-bg-deep);
+    color: var(--gd-text-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Estilo táctil de panel de motor (Godot StyleBoxFlat) */
+.gd-panel {
+  background-color: var(--gd-panel);
+  border: 1px solid var(--gd-border-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.gd-inset {
+  background-color: var(--gd-panel-inset);
+  border: 1px solid var(--gd-border-dark);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.gd-btn {
+  background-color: var(--gd-panel-raised);
+  border: 1px solid var(--gd-border-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gd-btn:hover:not(:disabled) {
+  background-color: #343e4f;
+  border-color: #4f5e76;
+}
+
+.gd-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.gd-btn-primary {
+  background-color: #3b79a8;
+  border: 1px solid #63a9de;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 2px 5px rgba(0, 0, 0, 0.35);
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gd-btn-primary:hover:not(:disabled) {
+  background-color: #478cbf;
+  border-color: #79bbf0;
+}
+
+.gd-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Scrollbar compacta tipo inspector de motor */
+.gd-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.gd-scroll::-webkit-scrollbar-track {
+  background: var(--gd-panel-inset);
+}
+
+.gd-scroll::-webkit-scrollbar-thumb {
+  background: #3d485c;
+  border-radius: 3px;
+}
+
+.gd-scroll::-webkit-scrollbar-thumb:hover {
+  background: #52617b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Soberanía Latam",
+  "description": "Juego de estrategia geopolítica y gestión de países de Latinoamérica con motor en Rust WebAssembly y reglas ejecutadas en Lua.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
